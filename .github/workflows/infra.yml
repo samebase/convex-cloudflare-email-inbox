@@ -7,8 +7,8 @@
 #
 # Pull request: a plan, read-only, as a check. Push to main: a deploy. Both
 # compare against the live providers (--detect-drift), so a deleted key or a
-# changed setting is repaired, not only a changed run file. The state is
-# the Convex team's alchemy-state project, which Samebase reads.
+# changed setting is repaired, not only a changed run file. The state is in
+# the Cloudflare account's state store.
 name: infra
 
 on:

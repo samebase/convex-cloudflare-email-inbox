@@ -14,12 +14,14 @@
 // apps/mail. Locally it needs CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID
 // in apps/mail/.env (a user token with
 // Workers Scripts, Workers R2 Storage, Secrets Store, Email Routing rules,
-// Zone read, DNS, Email Sending, Account API Tokens) and the Convex CLI login:
+// Zone read, DNS, Email Sending, Account API Tokens, Account Settings read)
+// and the Convex CLI login:
 //   npx alchemy plan --stage prod
 //
 // A fork changes the two values below.
 import * as Convex from "@samebase/alchemy-convex";
 import { EmailInbox } from "@samebase/convex-cloudflare-email-inbox/alchemy";
+import { withRunRecord } from "@samebase/alchemy-kit/run-record";
 import * as Alchemy from "alchemy";
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as Output from "alchemy/Output";
@@ -33,8 +35,8 @@ export default Alchemy.Stack(
   "samebase/convex-cloudflare-email-inbox/apps/mail",
   {
     providers: Layer.mergeAll(Cloudflare.providers(), Convex.providers()),
-    // Samebase reads the credential's team's alchemy-state project and the run record.
-    state: Convex.withRunRecord(Convex.state()),
+    // The Cloudflare account's state store, with the run record that Samebase reads.
+    state: withRunRecord(Cloudflare.state()),
   },
   Effect.gen(function* () {
     // In the team of the credential. Found by name when it has no state, then
