@@ -81,12 +81,11 @@ them to its mounted `mail` component. The inbox enables Email Routing on the mai
 points the zone's catch-all rule at itself. The app has no Worker: its Convex deployment serves it,
 and `.github/workflows/deploy.yml` deploys it. Run the `alchemy` commands in `apps/mail`.
 `.github/workflows/infra.yml` runs the stack there: a plan and a drift report on pull requests that
-touch these files, and a deploy on `main`. `withRunRecord(state())` stores the state in the
-`alchemy-state` project of the credential's team. Samebase finds the stack by its repository and app path,
+touch these files, and a deploy on `main`. `withRunRecord(Cloudflare.state())` stores the state in
+the Cloudflare account's state store. Samebase finds the stack by its repository and app path,
 `samebase/convex-cloudflare-email-inbox/apps/mail`, and reads the run record and resources there.
 
-The app uses `@samebase/alchemy-convex` 0.41 for state storage, the project, and the production
-deployment.
+The app uses `@samebase/alchemy-convex` 0.44 for the project and the production deployment.
 
 The `Deployment` resource adopts the project's existing production deployment so Samebase can
 show it. It declares no `source`: the hosting workflow deploys the code. Its `env` holds the four
@@ -129,7 +128,7 @@ of convex-hosting shows how to create them and store them with `gh secret set`.
 1. Fork the repository. Change the three values at the top of `apps/mail/alchemy.run.ts` and the
    stack name to `<owner>/<repository>/apps/mail`.
 2. In `apps/mail`, run `npx alchemy plan --stage prod`, then `npx alchemy deploy --stage prod`.
-   The state provider creates the team's `alchemy-state` project on first use.
+   Alchemy creates the account's state store on first use.
    If the sending domain already exists, review the adoption plan and use `--adopt` on deployment.
 3. Do the manual steps.
 4. Push once to `main`. `.github/workflows/deploy.yml` then deploys Convex and the app.
