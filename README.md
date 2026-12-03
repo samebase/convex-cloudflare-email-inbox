@@ -85,7 +85,7 @@ touch these files, and a deploy on `main`. `withRunRecord(Cloudflare.state())` s
 the Cloudflare account's state store. Samebase finds the stack by its repository and app path,
 `samebase/convex-cloudflare-email-inbox/apps/mail`, and reads the run record and resources there.
 
-The app uses `@samebase/alchemy-convex` 0.44 for the project and the production deployment.
+The app uses `@samebase/alchemy-convex` 0.52 for the project and the production deployment.
 
 The `Deployment` resource adopts the project's existing production deployment so Samebase can
 show it. It declares no `source`: the hosting workflow deploys the code. Its `env` holds the four
